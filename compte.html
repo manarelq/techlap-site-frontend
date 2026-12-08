@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon Compte — TechLap</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .auth-container { min-height:80vh;display:flex;align-items:center;justify-content:center;padding:8rem 1rem 4rem; }
+    .auth-card { background:var(--card);border:1px solid var(--border);border-radius:24px;padding:2.5rem;width:100%;max-width:440px; }
+    .auth-logo { text-align:center;margin-bottom:2rem; }
+    .auth-tabs { display:flex;background:var(--bg3);border-radius:10px;padding:4px;margin-bottom:2rem; }
+    .auth-tab { flex:1;padding:10px;border-radius:8px;border:none;background:transparent;color:var(--muted2);font-family:var(--body);font-size:14px;cursor:pointer;transition:all 0.2s;font-weight:500; }
+    .auth-tab.active { background:var(--accent);color:#fff; }
+    .divider { display:flex;align-items:center;gap:10px;margin:1.5rem 0;font-size:12px;color:var(--muted); }
+    .divider::before,.divider::after { content:'';flex:1;height:1px;background:var(--border); }
+    .social-auth { display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:0; }
+    .social-auth-btn { background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:11px;font-family:var(--body);font-size:13px;color:var(--muted2);cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:8px; }
+    .social-auth-btn:hover { border-color:var(--border2);color:var(--text); }
+  </style>
+</head>
+<body>
+<div id="navbar"></div>
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div style="font-family:var(--heading);font-size:1.6rem;font-weight:800">Tech<span style="color:var(--accent)">Lap</span></div>
+      <p style="font-size:13px;color:var(--muted);margin-top:4px">Bienvenue sur votre espace personnel</p>
+    </div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="loginTab" onclick="showForm('login')">Se connecter</button>
+      <button class="auth-tab" id="registerTab" onclick="showForm('register')">Créer un compte</button>
+    </div>
+
+    <!-- Login -->
+    <div id="loginForm">
+      <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="email@example.com" id="l_em"></div>
+      <div class="form-group">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+          <label class="form-label" style="margin:0">Mot de passe</label>
+          <a href="#" style="font-size:12px;color:var(--accent)">Mot de passe oublié ?</a>
+        </div>
+        <input class="form-input" type="password" placeholder="••••••••" id="l_pw">
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted2);cursor:pointer;margin-bottom:1.5rem">
+        <input type="checkbox" style="accent-color:var(--accent)"> Se souvenir de moi
+      </label>
+      <button class="btn-primary" style="width:100%;padding:14px;font-size:15px;justify-content:center" onclick="handleLogin()">Se connecter</button>
+      <div class="divider">ou continuer avec</div>
+      <div class="social-auth">
+        <button class="social-auth-btn" onclick="showToast('🔜 Bientôt disponible !')">📱 Google</button>
+        <button class="social-auth-btn" onclick="showToast('🔜 Bientôt disponible !')">📘 Facebook</button>
+      </div>
+    </div>
+
+    <!-- Register -->
+    <div id="registerForm" style="display:none">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="form-group"><label class="form-label">Prénom</label><input class="form-input" placeholder="Prénom" id="r_fn"></div>
+        <div class="form-group"><label class="form-label">Nom</label><input class="form-input" placeholder="Nom" id="r_ln"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="email@example.com" id="r_em"></div>
+      <div class="form-group"><label class="form-label">Téléphone</label><input class="form-input" type="tel" placeholder="+212 6XX XXX XXX" id="r_ph"></div>
+      <div class="form-group"><label class="form-label">Mot de passe</label><input class="form-input" type="password" placeholder="Minimum 8 caractères" id="r_pw"></div>
+      <label style="display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--muted2);cursor:pointer;margin-bottom:1.5rem">
+        <input type="checkbox" id="r_terms" style="margin-top:2px;accent-color:var(--accent)">
+        J'accepte les <a href="#" style="color:var(--accent)">CGV</a> et la <a href="#" style="color:var(--accent)">politique de confidentialité</a>
+      </label>
+      <button class="btn-primary" style="width:100%;padding:14px;font-size:15px;justify-content:center" onclick="handleRegister()">Créer mon compte</button>
+    </div>
+  </div>
+</div>
+<div id="footer"></div>
+<script src="js/app.js"></script>
+<script src="js/layout.js"></script>
+<script>
+function showForm(type) {
+  document.getElementById('loginForm').style.display = type==='login'?'block':'none';
+  document.getElementById('registerForm').style.display = type==='register'?'block':'none';
+  document.getElementById('loginTab').classList.toggle('active', type==='login');
+  document.getElementById('registerTab').classList.toggle('active', type==='register');
+}
+function handleLogin() {
+  const em = document.getElementById('l_em').value;
+  const pw = document.getElementById('l_pw').value;
+  if(!em||!pw){showToast('⚠️ Veuillez remplir tous les champs');return;}
+  showToast('✅ Connexion réussie ! Redirection…');
+  setTimeout(()=>location.href='index.html',1500);
+}
+function handleRegister() {
+  const terms = document.getElementById('r_terms').checked;
+  if(!terms){showToast('⚠️ Acceptez les conditions d\'utilisation');return;}
+  showToast('✅ Compte créé ! Bienvenue sur TechLap 🎉');
+  setTimeout(()=>showForm('login'),1500);
+}
+</script>
+</body>
+</html>

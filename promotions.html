@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Promotions — TechLap</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .promo-hero {
+      background:linear-gradient(135deg,rgba(79,110,247,0.15),rgba(124,58,237,0.15));
+      border-bottom:1px solid rgba(79,110,247,0.2);
+      padding:9rem 0 3rem;text-align:center;
+    }
+    .promo-hero h1 span { color:var(--accent); }
+    .countdown-big { display:flex;justify-content:center;gap:2rem;margin:2rem 0; }
+    .count-box { text-align:center; }
+    .count-box-num { font-family:var(--heading);font-size:3rem;font-weight:800;color:var(--accent);letter-spacing:-0.03em;line-height:1; }
+    .count-box-label { font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-top:6px; }
+    .count-sep { font-family:var(--heading);font-size:3rem;font-weight:800;color:var(--muted);align-self:flex-start;line-height:1.1; }
+
+    .promo-banner-card {
+      background:linear-gradient(135deg,rgba(239,68,68,0.12),rgba(245,158,11,0.08));
+      border:1px solid rgba(239,68,68,0.25);border-radius:20px;
+      padding:2rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;
+      margin-bottom:2rem;flex-wrap:wrap;
+    }
+    .promo-tag { font-family:var(--heading);font-size:3rem;font-weight:800;color:#f87171; }
+
+    .promo-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem; }
+
+    @media(max-width:900px){.promo-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:600px){.promo-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<div id="navbar"></div>
+
+<div class="promo-hero">
+  <div class="container">
+    <span class="section-label">🏷️ Offres exclusives</span>
+    <h1 style="font-size:clamp(2.5rem,5vw,4rem);margin-bottom:0.75rem">Soldes d'été <span>2025</span></h1>
+    <p style="color:var(--muted2);font-size:1.05rem">Jusqu'à -35% sur une sélection de PC portables premium. Quantités limitées.</p>
+    <div class="countdown-big">
+      <div class="count-box"><div class="count-box-num" id="cD">03</div><div class="count-box-label">Jours</div></div>
+      <div class="count-sep">:</div>
+      <div class="count-box"><div class="count-box-num" id="cH">12</div><div class="count-box-label">Heures</div></div>
+      <div class="count-sep">:</div>
+      <div class="count-box"><div class="count-box-num" id="cM">34</div><div class="count-box-label">Minutes</div></div>
+      <div class="count-sep">:</div>
+      <div class="count-box"><div class="count-box-num" id="cS">58</div><div class="count-box-label">Secondes</div></div>
+    </div>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <!-- Flash deals banner -->
+    <div class="promo-banner-card">
+      <div>
+        <div style="font-size:11px;font-weight:700;color:#f87171;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px">⚡ Vente Flash</div>
+        <h2 style="font-family:var(--heading);font-size:1.5rem;margin-bottom:4px">MacBook Pro 16" M3 Max</h2>
+        <p style="color:var(--muted2);font-size:14px">Prix le plus bas de l'année. Seulement 8 unités restantes !</p>
+      </div>
+      <div style="text-align:center">
+        <div class="promo-tag">-11%</div>
+        <div style="font-family:var(--heading);font-size:1.4rem;font-weight:800">24 999 MAD</div>
+        <div style="font-size:13px;color:var(--muted);text-decoration:line-through">27 999 MAD</div>
+        <button class="btn-primary" style="margin-top:10px" onclick="Cart.add(1)">🛒 Ajouter</button>
+      </div>
+    </div>
+
+    <div class="section-header" style="text-align:left;margin-bottom:1.5rem">
+      <span class="section-label">Toutes les promotions</span>
+      <h2 class="section-title">Produits en promotion</h2>
+    </div>
+
+    <div class="promo-grid" id="promoGrid"></div>
+  </div>
+</section>
+
+<!-- Promo codes section -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Codes promo</span>
+      <h2 class="section-title">Économisez encore plus</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem">
+      <div class="card" style="text-align:center">
+        <div style="font-size:2rem;margin-bottom:0.75rem">🎯</div>
+        <div style="font-family:monospace;font-size:1.3rem;font-weight:700;color:var(--accent);background:rgba(79,110,247,0.1);border-radius:8px;padding:8px;margin-bottom:0.75rem;letter-spacing:0.1em">TECHLAP10</div>
+        <p style="font-size:13px;color:var(--muted)">-10% sur votre première commande. Sans minimum d'achat.</p>
+      </div>
+      <div class="card" style="text-align:center">
+        <div style="font-size:2rem;margin-bottom:0.75rem">🎓</div>
+        <div style="font-family:monospace;font-size:1.3rem;font-weight:700;color:#06d6a0;background:rgba(6,214,160,0.1);border-radius:8px;padding:8px;margin-bottom:0.75rem;letter-spacing:0.1em">ETUDIANT15</div>
+        <p style="font-size:13px;color:var(--muted)">-15% pour les étudiants. Carte étudiante requise à la livraison.</p>
+      </div>
+      <div class="card" style="text-align:center">
+        <div style="font-size:2rem;margin-bottom:0.75rem">💼</div>
+        <div style="font-family:monospace;font-size:1.3rem;font-weight:700;color:#f59e0b;background:rgba(245,158,11,0.1);border-radius:8px;padding:8px;margin-bottom:0.75rem;letter-spacing:0.1em">PRO20</div>
+        <p style="font-size:13px;color:var(--muted)">-20% sur les commandes professionnelles dès 2 PC portables.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer"></div>
+<script src="js/app.js"></script>
+<script src="js/layout.js"></script>
+<script>
+// Products with discounts
+const promoProducts = PRODUCTS.filter(p => p.oldPrice);
+document.getElementById('promoGrid').innerHTML = promoProducts.map(p => buildProductCard(p)).join('');
+
+// Countdown
+let d=3,h=12,m=34,s=58;
+setInterval(()=>{
+  s--;
+  if(s<0){s=59;m--;}
+  if(m<0){m=59;h--;}
+  if(h<0){h=23;d--;}
+  if(d<0)d=0;
+  document.getElementById('cD').textContent=String(d).padStart(2,'0');
+  document.getElementById('cH').textContent=String(h).padStart(2,'0');
+  document.getElementById('cM').textContent=String(m).padStart(2,'0');
+  document.getElementById('cS').textContent=String(s).padStart(2,'0');
+},1000);
+</script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fiche Produit — TechLap</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .product-detail-grid { display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start; }
+    .product-gallery {
+      background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);
+      padding:3rem;display:flex;flex-direction:column;align-items:center;gap:1.5rem;
+      position:sticky;top:90px;
+    }
+    .main-visual { font-size:9rem;text-align:center;filter:drop-shadow(0 20px 40px rgba(79,110,247,0.2));animation:float 5s ease-in-out infinite; }
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+    .thumb-row { display:flex;gap:10px; }
+    .thumb { width:52px;height:52px;border-radius:10px;border:2px solid var(--border);background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:1.6rem;cursor:pointer;transition:border-color 0.2s; }
+    .thumb.active, .thumb:hover { border-color:var(--accent); }
+
+    .product-info-block h1 { font-size:clamp(1.6rem,2.5vw,2.2rem);margin-bottom:0.5rem; }
+    .brand-line { display:flex;align-items:center;gap:10px;margin-bottom:1rem; }
+    .brand-tag { font-size:11px;font-weight:600;color:var(--accent);letter-spacing:0.1em;text-transform:uppercase;background:rgba(79,110,247,0.1);padding:3px 10px;border-radius:5px; }
+    .stock-badge { font-size:12px;padding:3px 10px;border-radius:5px;font-weight:600; }
+    .in-stock { background:rgba(6,214,160,0.12);color:#06d6a0;border:1px solid rgba(6,214,160,0.25); }
+    .low-stock { background:rgba(245,158,11,0.12);color:#f59e0b;border:1px solid rgba(245,158,11,0.25); }
+    .out-stock { background:rgba(239,68,68,0.12);color:#f87171;border:1px solid rgba(239,68,68,0.25); }
+
+    .rating-row { display:flex;align-items:center;gap:10px;margin-bottom:1.5rem; }
+    .rating-stars { font-size:18px;color:#fbbf24; }
+    .rating-num { font-family:var(--heading);font-size:1.1rem;font-weight:700; }
+
+    .price-block { display:flex;align-items:baseline;gap:12px;margin-bottom:1.5rem; }
+    .price-big { font-family:var(--heading);font-size:2.4rem;font-weight:800;letter-spacing:-0.03em; }
+    .price-crossed { font-size:1.1rem;color:var(--muted);text-decoration:line-through; }
+    .discount-tag { background:rgba(239,68,68,0.15);color:#f87171;border:1px solid rgba(239,68,68,0.3);font-size:13px;font-weight:700;padding:3px 10px;border-radius:6px; }
+
+    .qty-selector { display:flex;align-items:center;gap:12px;margin-bottom:1.5rem; }
+    .qty-btn { width:38px;height:38px;border-radius:9px;border:1px solid var(--border2);background:transparent;color:var(--text);font-size:20px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.2s; }
+    .qty-btn:hover { border-color:var(--accent);color:var(--accent); }
+    .qty-num { font-family:var(--heading);font-size:1.3rem;font-weight:700;min-width:32px;text-align:center; }
+
+    .cta-row { display:flex;gap:12px;margin-bottom:1.75rem; }
+    .btn-cart-big { flex:1;background:var(--accent);color:#fff;border:none;padding:15px;border-radius:var(--radius);font-size:15px;font-weight:500;font-family:var(--body);transition:all 0.25s;display:flex;align-items:center;justify-content:center;gap:8px; }
+    .btn-cart-big:hover { background:#3d5cf5;transform:translateY(-1px);box-shadow:0 10px 30px rgba(79,110,247,0.3); }
+    .btn-wish-big { width:52px;height:52px;border-radius:var(--radius);border:1px solid var(--border2);background:transparent;font-size:22px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.2s; }
+    .btn-wish-big:hover { border-color:var(--danger);background:rgba(239,68,68,0.08); }
+
+    .perks-row { display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.75rem; }
+    .perk { background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:10px;text-align:center;font-size:12px;color:var(--muted2);line-height:1.5; }
+    .perk-icon { font-size:1.25rem;display:block;margin-bottom:4px; }
+
+    /* Tabs */
+    .tabs { margin-top:2.5rem; }
+    .tab-nav { display:flex;border-bottom:1px solid var(--border);margin-bottom:1.75rem;gap:0; }
+    .tab-btn { background:transparent;border:none;color:var(--muted2);font-family:var(--body);font-size:14px;padding:12px 20px;cursor:pointer;border-bottom:2px solid transparent;transition:all 0.2s;position:relative;bottom:-1px; }
+    .tab-btn.active { color:var(--text);border-bottom-color:var(--accent); }
+    .tab-btn:hover { color:var(--text); }
+    .tab-content { display:none; }
+    .tab-content.active { display:block; }
+
+    .specs-table { width:100%;border-collapse:collapse; }
+    .specs-table tr { border-bottom:1px solid var(--border); }
+    .specs-table td { padding:10px 0;font-size:14px; }
+    .specs-table td:first-child { color:var(--muted);width:45%; }
+    .specs-table td:last-child { color:var(--text);font-weight:500; }
+
+    .review-item { padding:1.25rem 0;border-bottom:1px solid var(--border); }
+    .review-header { display:flex;align-items:center;gap:10px;margin-bottom:6px; }
+    .review-avatar { width:34px;height:34px;border-radius:50%;background:rgba(79,110,247,0.12);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--accent); }
+
+    .related-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem; }
+
+    @media(max-width:900px){.product-detail-grid{grid-template-columns:1fr}.product-gallery{position:static}.perks-row{grid-template-columns:1fr 1fr}}
+    @media(max-width:600px){.related-grid{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+<div id="navbar"></div>
+
+<section style="padding:7rem 0 3rem">
+  <div class="container">
+    <div class="breadcrumb" id="breadcrumb">
+      <a href="index.html">Accueil</a>
+      <span>›</span>
+      <a href="catalogue.html">Catalogue</a>
+      <span>›</span>
+      <span id="breadProduct">Produit</span>
+    </div>
+
+    <div class="product-detail-grid" id="productDetail">
+      <div style="text-align:center;padding:5rem 0;color:var(--muted)">Chargement…</div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs" id="tabsSection" style="display:none">
+      <div class="tab-nav">
+        <button class="tab-btn active" onclick="showTab('specs',this)">📊 Caractéristiques</button>
+        <button class="tab-btn" onclick="showTab('reviews',this)">⭐ Avis clients</button>
+        <button class="tab-btn" onclick="showTab('delivery',this)">🚚 Livraison & Garantie</button>
+      </div>
+      <div class="tab-content active" id="tab-specs"></div>
+      <div class="tab-content" id="tab-reviews"></div>
+      <div class="tab-content" id="tab-delivery">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
+          <div class="card">
+            <h3 style="font-family:var(--heading);margin-bottom:1rem">🚀 Livraison</h3>
+            <p style="font-size:14px;color:var(--muted2);line-height:1.75">
+              • <strong>Express 24h</strong> : Commandes avant 14h → livraison J+1<br>
+              • <strong>Standard 48-72h</strong> : Livraison à domicile<br>
+              • <strong>Point relais</strong> : Disponible dans 50+ villes<br>
+              • Suivi en temps réel par SMS et email<br>
+              • Emballage sécurisé anti-choc
+            </p>
+          </div>
+          <div class="card">
+            <h3 style="font-family:var(--heading);margin-bottom:1rem">🛡️ Garantie & SAV</h3>
+            <p style="font-size:14px;color:var(--muted2);line-height:1.75">
+              • Garantie constructeur incluse<br>
+              • Extension garantie disponible (+1 ou +2 ans)<br>
+              • Service après-vente basé à Casablanca<br>
+              • Prêt de remplacement pendant réparation<br>
+              • Retour gratuit 30 jours si non satisfait
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Related -->
+    <div style="margin-top:4rem">
+      <h2 style="font-family:var(--heading);font-size:1.5rem;margin-bottom:1.5rem">Produits similaires</h2>
+      <div class="related-grid" id="relatedGrid"></div>
+    </div>
+  </div>
+</section>
+
+<div id="footer"></div>
+<script src="js/app.js"></script>
+<script src="js/layout.js"></script>
+<script>
+let qty = 1;
+const urlParams = new URLSearchParams(location.search);
+const productId = parseInt(urlParams.get('id')) || 1;
+const p = PRODUCTS.find(pr => pr.id === productId) || PRODUCTS[0];
+
+document.title = `${p.name} — TechLap`;
+document.getElementById('breadProduct').textContent = p.name;
+
+const discount = p.oldPrice ? Math.round((1 - p.price/p.oldPrice)*100) : 0;
+const stockStatus = p.stock === 0 ? ['out-stock','Rupture de stock'] : p.stock <= 5 ? ['low-stock',`⚡ Plus que ${p.stock} en stock`] : ['in-stock','✓ En stock'];
+
+document.getElementById('productDetail').innerHTML = `
+  <div class="product-gallery">
+    <div class="main-visual">${p.emoji}</div>
+    <div class="thumb-row">
+      <div class="thumb active">${p.emoji}</div>
+      <div class="thumb" style="font-size:1.2rem;color:var(--muted)">📐</div>
+      <div class="thumb" style="font-size:1.2rem;color:var(--muted)">🎁</div>
+    </div>
+    <div style="font-size:12px;color:var(--muted);text-align:center;line-height:1.7">
+      🔒 Paiement 100% sécurisé<br>
+      📦 Emballage soigné garanti
+    </div>
+  </div>
+  <div class="product-info-block">
+    <div class="brand-line">
+      <span class="brand-tag">${p.brand}</span>
+      <span class="stock-badge ${stockStatus[0]}">${stockStatus[1]}</span>
+      ${p.badge ? `<span class="product-badge badge-${p.badge}" style="position:static">${p.badge}</span>` : ''}
+    </div>
+    <h1>${p.name}</h1>
+    <div class="rating-row">
+      <span class="rating-stars">${'★'.repeat(p.stars)}${'☆'.repeat(5-p.stars)}</span>
+      <span class="rating-num">${p.stars}.0</span>
+      <span style="font-size:13px;color:var(--muted)">(${p.reviews} avis vérifiés)</span>
+    </div>
+    <p style="color:var(--muted2);font-size:14.5px;line-height:1.75;margin-bottom:1.5rem">${p.description}</p>
+
+    <div class="price-block">
+      <div class="price-big">${p.price.toLocaleString('fr-FR')} MAD</div>
+      ${p.oldPrice ? `<div class="price-crossed">${p.oldPrice.toLocaleString('fr-FR')} MAD</div>` : ''}
+      ${discount ? `<div class="discount-tag">-${discount}%</div>` : ''}
+    </div>
+
+    <div style="margin-bottom:1.25rem">
+      ${p.specs.map(s=>`<span class="spec-tag" style="margin:3px;display:inline-block">${s}</span>`).join('')}
+    </div>
+
+    <div class="qty-selector">
+      <span style="font-size:13px;color:var(--muted)">Quantité :</span>
+      <button class="qty-btn" onclick="changeQty(-1)">−</button>
+      <div class="qty-num" id="qtyDisplay">1</div>
+      <button class="qty-btn" onclick="changeQty(1)">+</button>
+    </div>
+
+    <div class="cta-row">
+      <button class="btn-cart-big" onclick="Cart.add(${p.id}, qty)">🛒 Ajouter au panier</button>
+      <button class="btn-wish-big" id="wishBtn" onclick="toggleWishDetail(${p.id})" title="Favoris">🤍</button>
+    </div>
+
+    <div class="perks-row">
+      <div class="perk"><span class="perk-icon">🚀</span>Livraison<br>24h Express</div>
+      <div class="perk"><span class="perk-icon">🛡️</span>Garantie<br>${p.warranty}</div>
+      <div class="perk"><span class="perk-icon">💳</span>Paiement<br>3× sans frais</div>
+    </div>
+
+    <div style="background:rgba(79,110,247,0.06);border:1px solid rgba(79,110,247,0.15);border-radius:10px;padding:12px 14px;font-size:13px;color:var(--muted2)">
+      💡 <strong style="color:var(--text)">Conseil expert :</strong> Ce modèle est idéal si vous cherchez une machine polyvalente. Livraison en ${p.delivery}.
+    </div>
+  </div>`;
+
+document.getElementById('tabsSection').style.display = 'block';
+
+// Specs tab
+document.getElementById('tab-specs').innerHTML = `
+  <table class="specs-table">
+    ${Object.entries(p.fullSpecs).map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('')}
+  </table>`;
+
+// Reviews tab
+const reviews = [
+  { name:'Mohammed A.', note:p.stars, text:'Excellente machine, exactement comme décrit. Livraison ultra rapide et emballage parfait. Je recommande TechLap sans hésiter !', date:'il y a 3 jours' },
+  { name:'Nadia R.', note:Math.max(4,p.stars-0), text:'Très satisfaite de mon achat. Le produit est conforme à la description et le service client a répondu à toutes mes questions.', date:'il y a 1 semaine' },
+  { name:'Hamid K.', note:4, text:'Bon rapport qualité-prix. Quelques jours de délai supplémentaires sur la livraison mais tout s\'est bien passé au final.', date:'il y a 2 semaines' },
+];
+document.getElementById('tab-reviews').innerHTML = reviews.map(r => `
+  <div class="review-item">
+    <div class="review-header">
+      <div class="review-avatar">${r.name[0]+r.name.split(' ')[1]?.[0]||''}</div>
+      <div>
+        <div style="font-size:14px;font-weight:500">${r.name}</div>
+        <div style="font-size:11px;color:var(--muted)">${r.date} · Achat vérifié ✓</div>
+      </div>
+      <div style="margin-left:auto;color:#fbbf24;font-size:13px">${'★'.repeat(r.note)}</div>
+    </div>
+    <p style="font-size:14px;color:var(--muted2);line-height:1.7">${r.text}</p>
+  </div>`).join('');
+
+// Related products
+const related = PRODUCTS.filter(pr => pr.id !== p.id && pr.category === p.category).slice(0,4);
+document.getElementById('relatedGrid').innerHTML = related.map(pr => buildProductCard(pr)).join('');
+
+// Update wish btn
+if(Wishlist.has(p.id)) document.getElementById('wishBtn').textContent = '❤️';
+
+function changeQty(d) {
+  qty = Math.max(1, Math.min(10, qty + d));
+  document.getElementById('qtyDisplay').textContent = qty;
+}
+function toggleWishDetail(id) {
+  const added = Wishlist.toggle(id);
+  document.getElementById('wishBtn').textContent = added ? '❤️' : '🤍';
+  showToast(added ? '❤️ Ajouté aux favoris' : 'Retiré des favoris');
+}
+function showTab(name, btn) {
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>

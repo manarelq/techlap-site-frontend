@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panier — TechLap</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .cart-layout { display:grid;grid-template-columns:1fr 360px;gap:2rem;align-items:start; }
+    .cart-item {
+      display:grid;grid-template-columns:80px 1fr auto;gap:1.25rem;
+      background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);
+      padding:1.25rem;align-items:center;margin-bottom:1rem;transition:border-color 0.2s;
+    }
+    .cart-item:hover { border-color:var(--border2); }
+    .cart-emoji { font-size:3rem;text-align:center;background:var(--bg3);border-radius:12px;padding:10px;display:flex;align-items:center;justify-content:center; }
+    .cart-item-name { font-family:var(--heading);font-size:0.95rem;font-weight:700;margin-bottom:4px; }
+    .cart-item-brand { font-size:11px;color:var(--accent);font-weight:600;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:6px; }
+    .cart-item-specs { font-size:12px;color:var(--muted);line-height:1.6; }
+    .cart-item-price { font-family:var(--heading);font-size:1.15rem;font-weight:800;white-space:nowrap; }
+
+    .qty-ctrl { display:flex;align-items:center;gap:8px;margin-top:10px; }
+    .qty-sm-btn { width:28px;height:28px;border-radius:7px;border:1px solid var(--border2);background:transparent;color:var(--text);font-size:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.2s; }
+    .qty-sm-btn:hover { border-color:var(--accent);color:var(--accent); }
+    .qty-sm-num { font-weight:700;min-width:22px;text-align:center;font-size:14px; }
+    .remove-btn { font-size:12px;color:var(--muted);background:transparent;border:none;cursor:pointer;transition:color 0.2s;margin-left:8px; }
+    .remove-btn:hover { color:var(--danger); }
+
+    .order-summary {
+      background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);
+      padding:1.5rem;position:sticky;top:90px;
+    }
+    .order-summary h2 { font-family:var(--heading);font-size:1.1rem;font-weight:700;margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:1px solid var(--border); }
+    .summary-row { display:flex;justify-content:space-between;font-size:14px;color:var(--muted2);margin-bottom:10px; }
+    .summary-row.total { font-size:1.1rem;font-weight:700;color:var(--text);padding-top:1rem;border-top:1px solid var(--border);margin-top:0.75rem; }
+    .promo-input { display:flex;gap:8px;margin:1.25rem 0; }
+    .promo-input input { flex:1;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--text);outline:none; }
+    .promo-input input:focus { border-color:var(--accent); }
+    .promo-input button { background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--muted2);cursor:pointer;transition:all 0.2s;white-space:nowrap; }
+    .promo-input button:hover { border-color:var(--accent);color:var(--accent); }
+    .checkout-btn { width:100%;background:var(--accent);color:#fff;border:none;border-radius:var(--radius);padding:15px;font-size:15px;font-weight:500;font-family:var(--body);cursor:pointer;transition:all 0.25s;margin-bottom:10px; }
+    .checkout-btn:hover { background:#3d5cf5;transform:translateY(-1px);box-shadow:0 10px 28px rgba(79,110,247,0.3); }
+    .secure-note { display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:var(--muted); }
+
+    .empty-cart { text-align:center;padding:5rem 2rem; }
+    .empty-cart-icon { font-size:5rem;margin-bottom:1.5rem; }
+
+    /* Checkout Modal */
+    .modal-bg { display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:500;align-items:center;justify-content:center;padding:1rem; }
+    .modal-bg.open { display:flex; }
+    .modal { background:var(--bg2);border:1px solid var(--border2);border-radius:24px;padding:2.5rem;width:100%;max-width:540px;max-height:90vh;overflow-y:auto; }
+    .modal h2 { font-family:var(--heading);font-size:1.5rem;margin-bottom:0.5rem; }
+    .modal-steps { display:flex;gap:8px;margin-bottom:2rem;margin-top:0.5rem; }
+    .modal-step { flex:1;height:3px;border-radius:2px;background:var(--border); }
+    .modal-step.done { background:var(--accent); }
+    .success-icon { font-size:4rem;text-align:center;margin-bottom:1rem; }
+
+    @media(max-width:768px){.cart-layout{grid-template-columns:1fr}.order-summary{position:static}.cart-item{grid-template-columns:60px 1fr}}
+    @media(max-width:480px){.cart-item{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<div id="navbar"></div>
+
+<section style="padding:7rem 0 4rem">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Accueil</a>
+      <span>›</span>
+      <span>Panier</span>
+    </div>
+    <h1 style="font-size:2rem;margin-bottom:2rem">Mon panier</h1>
+
+    <div id="cartContent"></div>
+  </div>
+</section>
+
+<!-- Checkout Modal -->
+<div class="modal-bg" id="checkoutModal">
+  <div class="modal" id="modalInner">
+    <h2 id="modalTitle">Finaliser la commande</h2>
+    <p id="modalSubtitle" style="color:var(--muted2);font-size:14px;margin-bottom:1.5rem">Étape 1 sur 3 — Vos coordonnées</p>
+    <div class="modal-steps">
+      <div class="modal-step done" id="ms1"></div>
+      <div class="modal-step" id="ms2"></div>
+      <div class="modal-step" id="ms3"></div>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div id="footer"></div>
+<script src="js/app.js"></script>
+<script src="js/layout.js"></script>
+<script>
+function renderCart() {
+  const items = Cart.get();
+  const container = document.getElementById('cartContent');
+
+  if(items.length === 0) {
+    container.innerHTML = `
+      <div class="empty-cart">
+        <div class="empty-cart-icon">🛒</div>
+        <h2 style="font-family:var(--heading);margin-bottom:0.75rem">Votre panier est vide</h2>
+        <p style="color:var(--muted2);margin-bottom:2rem">Découvrez notre sélection de PC portables premium.</p>
+        <a href="catalogue.html" class="btn-primary" style="padding:14px 32px;font-size:15px">Voir le catalogue →</a>
+      </div>`;
+    return;
+  }
+
+  const subtotal = Cart.total();
+  const shipping = subtotal >= 10000 ? 0 : 150;
+  const total = subtotal + shipping;
+
+  const itemsHTML = items.map(item => {
+    const p = PRODUCTS.find(pr => pr.id === item.id);
+    if(!p) return '';
+    return `
+      <div class="cart-item" id="cartItem-${p.id}">
+        <div class="cart-emoji">${p.emoji}</div>
+        <div>
+          <div class="cart-item-brand">${p.brand}</div>
+          <div class="cart-item-name">${p.name}</div>
+          <div class="cart-item-specs">${p.specs.slice(0,2).join(' · ')}</div>
+          <div class="qty-ctrl">
+            <button class="qty-sm-btn" onclick="updateCart(${p.id},-1)">−</button>
+            <div class="qty-sm-num" id="qty-${p.id}">${item.qty}</div>
+            <button class="qty-sm-btn" onclick="updateCart(${p.id},1)">+</button>
+            <button class="remove-btn" onclick="removeItem(${p.id})">✕ Retirer</button>
+          </div>
+        </div>
+        <div style="text-align:right">
+          <div class="cart-item-price">${(p.price*item.qty).toLocaleString('fr-FR')} MAD</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px">${p.price.toLocaleString('fr-FR')} MAD/u</div>
+        </div>
+      </div>`;
+  }).join('');
+
+  container.innerHTML = `
+    <div class="cart-layout">
+      <div>
+        ${itemsHTML}
+        <a href="catalogue.html" style="font-size:13px;color:var(--muted2);display:inline-flex;align-items:center;gap:6px;margin-top:0.5rem;transition:color 0.2s" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--muted2)'">← Continuer les achats</a>
+      </div>
+      <div class="order-summary">
+        <h2>Récapitulatif</h2>
+        <div class="summary-row"><span>Sous-total (${items.reduce((s,i)=>s+i.qty,0)} article${items.length>1?'s':''})</span><span>${subtotal.toLocaleString('fr-FR')} MAD</span></div>
+        <div class="summary-row"><span>Livraison</span><span style="color:${shipping===0?'#06d6a0':'inherit'}">${shipping===0?'Gratuite':shipping+' MAD'}</span></div>
+        ${shipping===0?'<div style="font-size:11px;color:#06d6a0;margin:-6px 0 6px">✓ Livraison offerte dès 10 000 MAD</div>':'<div style="font-size:11px;color:var(--muted);margin:-6px 0 6px">Livraison gratuite dès 10 000 MAD</div>'}
+        <div class="promo-input">
+          <input type="text" placeholder="Code promo" id="promoCode">
+          <button onclick="applyPromo()">Appliquer</button>
+        </div>
+        <div class="summary-row total"><span>Total TTC</span><span style="color:var(--accent)">${total.toLocaleString('fr-FR')} MAD</span></div>
+        <div id="promoMsg"></div>
+        <button class="checkout-btn" onclick="openCheckout()">🔐 Commander maintenant</button>
+        <div class="secure-note">🔒 Paiement 100% sécurisé · SSL</div>
+        <div style="display:flex;justify-content:center;gap:12px;margin-top:1rem;opacity:0.5;font-size:1.5rem">💳 🏦 📱</div>
+      </div>
+    </div>`;
+}
+
+function updateCart(id, delta) {
+  const items = Cart.get();
+  const item = items.find(i=>i.id===id);
+  if(!item) return;
+  const newQty = item.qty + delta;
+  if(newQty <= 0) { removeItem(id); return; }
+  item.qty = Math.min(newQty, 10);
+  Cart.save(items);
+  renderCart();
+}
+function removeItem(id) {
+  Cart.remove(id);
+  renderCart();
+  showToast('🗑️ Produit retiré du panier');
+}
+function applyPromo() {
+  const code = document.getElementById('promoCode')?.value?.toUpperCase();
+  const msg = document.getElementById('promoMsg');
+  if(!msg) return;
+  if(code === 'TECHLAP10') { msg.innerHTML='<div style="color:#06d6a0;font-size:12px;margin-bottom:10px">✓ Code appliqué : -10%</div>'; }
+  else { msg.innerHTML='<div style="color:#f87171;font-size:12px;margin-bottom:10px">Code invalide. Essayez TECHLAP10</div>'; }
+}
+
+// Checkout Steps
+let checkoutStep = 1;
+function openCheckout() {
+  checkoutStep = 1;
+  showStep(1);
+  document.getElementById('checkoutModal').classList.add('open');
+}
+function closeCheckout() { document.getElementById('checkoutModal').classList.remove('open'); }
+
+function showStep(step) {
+  checkoutStep = step;
+  [1,2,3].forEach(i => document.getElementById('ms'+i)?.classList.toggle('done', i<=step));
+  const titles = ['','Vos coordonnées','Livraison & paiement','Confirmation'];
+  const subs = ['','Étape 1 sur 3','Étape 2 sur 3','Commande confirmée !'];
+  document.getElementById('modalTitle').textContent = titles[step];
+  document.getElementById('modalSubtitle').textContent = subs[step];
+
+  if(step===1) {
+    document.getElementById('modalBody').innerHTML = `
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="form-group"><label class="form-label">Prénom</label><input class="form-input" placeholder="Votre prénom" id="fn"></div>
+        <div class="form-group"><label class="form-label">Nom</label><input class="form-input" placeholder="Votre nom" id="ln"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="email@example.com" id="em"></div>
+      <div class="form-group"><label class="form-label">Téléphone</label><input class="form-input" type="tel" placeholder="+212 6XX XXX XXX" id="ph"></div>
+      <div class="form-group"><label class="form-label">Adresse complète</label><input class="form-input" placeholder="N°, Rue, Quartier…" id="addr"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="form-group"><label class="form-label">Ville</label><select class="form-input form-select"><option>Casablanca</option><option>Rabat</option><option>Marrakech</option><option>Fès</option><option>Tanger</option><option>Autre</option></select></div>
+        <div class="form-group"><label class="form-label">Code postal</label><input class="form-input" placeholder="20000" id="cp"></div>
+      </div>
+      <button class="btn-primary" style="width:100%;padding:14px;font-size:15px;justify-content:center;margin-top:0.5rem" onclick="showStep(2)">Continuer →</button>
+      <button class="btn-ghost" style="width:100%;padding:12px;font-size:14px;justify-content:center;margin-top:10px" onclick="closeCheckout()">Annuler</button>`;
+  }
+  else if(step===2) {
+    const total = Cart.total();
+    document.getElementById('modalBody').innerHTML = `
+      <div style="margin-bottom:1.5rem">
+        <h4 style="font-size:13px;color:var(--muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.06em">Mode de livraison</h4>
+        <label style="display:flex;align-items:center;gap:12px;background:var(--bg3);border:2px solid var(--accent);border-radius:10px;padding:12px;cursor:pointer;margin-bottom:8px">
+          <input type="radio" name="ship" checked style="accent-color:var(--accent)">
+          <div><div style="font-size:14px;font-weight:500">🚀 Express 24h — ${total>=10000?'Gratuite':'150 MAD'}</div><div style="font-size:12px;color:var(--muted)">Livraison le lendemain avant 18h</div></div>
+        </label>
+        <label style="display:flex;align-items:center;gap:12px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px;cursor:pointer">
+          <input type="radio" name="ship" style="accent-color:var(--accent)">
+          <div><div style="font-size:14px;font-weight:500">📦 Standard 48-72h — Gratuite</div><div style="font-size:12px;color:var(--muted)">Délai 2 à 3 jours ouvrables</div></div>
+        </label>
+      </div>
+      <div>
+        <h4 style="font-size:13px;color:var(--muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.06em">Mode de paiement</h4>
+        <label style="display:flex;align-items:center;gap:12px;background:var(--bg3);border:2px solid var(--accent);border-radius:10px;padding:12px;cursor:pointer;margin-bottom:8px">
+          <input type="radio" name="pay" checked style="accent-color:var(--accent)">
+          <div><div style="font-size:14px;font-weight:500">💳 Carte bancaire — Visa / Mastercard</div><div style="font-size:12px;color:var(--muted)">Paiement sécurisé CMI · SSL</div></div>
+        </label>
+        <label style="display:flex;align-items:center;gap:12px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px;cursor:pointer;margin-bottom:8px">
+          <input type="radio" name="pay" style="accent-color:var(--accent)">
+          <div><div style="font-size:14px;font-weight:500">🏦 Virement bancaire</div><div style="font-size:12px;color:var(--muted)">Délai de traitement 24h</div></div>
+        </label>
+        <label style="display:flex;align-items:center;gap:12px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px;cursor:pointer">
+          <input type="radio" name="pay" style="accent-color:var(--accent)">
+          <div><div style="font-size:14px;font-weight:500">🤝 Paiement à la livraison</div><div style="font-size:12px;color:var(--muted)">Disponible dans les grandes villes</div></div>
+        </label>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:1.5rem">
+        <button class="btn-ghost" style="flex:1;padding:13px;justify-content:center" onclick="showStep(1)">← Retour</button>
+        <button class="btn-primary" style="flex:2;padding:13px;font-size:15px;justify-content:center" onclick="showStep(3)">Confirmer →</button>
+      </div>`;
+  }
+  else if(step===3) {
+    const orderNum = 'TL-' + Date.now().toString().slice(-8);
+    localStorage.removeItem('techlap_cart');
+    Cart.updateBadge();
+    document.getElementById('modalBody').innerHTML = `
+      <div style="text-align:center;padding:1rem 0">
+        <div class="success-icon">✅</div>
+        <h3 style="font-family:var(--heading);font-size:1.3rem;margin-bottom:0.5rem">Commande confirmée !</h3>
+        <p style="color:var(--muted2);font-size:14px;margin-bottom:1.5rem">Merci pour votre achat. Vous recevrez une confirmation par email sous peu.</p>
+        <div style="background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:1.25rem;text-align:left;margin-bottom:1.5rem">
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:13px;color:var(--muted)">Numéro de commande</span><span style="font-size:13px;font-weight:700;color:var(--accent)">${orderNum}</span></div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:13px;color:var(--muted)">Livraison estimée</span><span style="font-size:13px;font-weight:500">Demain avant 18h</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="font-size:13px;color:var(--muted)">Suivi par SMS</span><span style="font-size:13px;color:#06d6a0">Activé ✓</span></div>
+        </div>
+        <button class="btn-primary" style="width:100%;padding:14px;font-size:15px;justify-content:center" onclick="closeCheckout();renderCart()">Retour à l'accueil</button>
+      </div>`;
+  }
+}
+
+document.getElementById('checkoutModal').addEventListener('click', function(e) {
+  if(e.target === this) closeCheckout();
+});
+
+renderCart();
+</script>
+</body>
+</html>

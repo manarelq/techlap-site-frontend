@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mes Favoris — TechLap</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="navbar"></div>
+<section class="page-hero" style="padding-bottom:2rem">
+  <div class="container">
+    <div class="breadcrumb" style="justify-content:center"><a href="index.html">Accueil</a><span>›</span><span>Mes favoris</span></div>
+    <h1>Mes favoris ❤️</h1>
+    <p>Les produits que vous avez sauvegardés.</p>
+  </div>
+</section>
+<section class="section" style="padding-top:2rem">
+  <div class="container">
+    <div id="wishlistGrid" class="grid-4"></div>
+    <div id="emptyWish" style="display:none;text-align:center;padding:5rem 2rem">
+      <div style="font-size:4rem;margin-bottom:1.25rem">🤍</div>
+      <h2 style="font-family:var(--heading);margin-bottom:0.75rem">Aucun favori pour l'instant</h2>
+      <p style="color:var(--muted2);margin-bottom:2rem">Ajoutez des produits à vos favoris depuis le catalogue.</p>
+      <a href="catalogue.html" class="btn-primary" style="padding:13px 28px">Explorer le catalogue →</a>
+    </div>
+  </div>
+</section>
+<div id="footer"></div>
+<script src="js/app.js"></script>
+<script src="js/layout.js"></script>
+<script>
+const wishIds = Wishlist.get();
+const grid = document.getElementById('wishlistGrid');
+const empty = document.getElementById('emptyWish');
+if(wishIds.length===0){grid.style.display='none';empty.style.display='block';}
+else{grid.innerHTML=wishIds.map(id=>{const p=PRODUCTS.find(pr=>pr.id===id);return p?buildProductCard(p):'';}).join('');}
+</script>
+</body>
+</html>

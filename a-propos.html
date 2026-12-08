@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>À propos — TechLap</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .about-hero-grid { display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;padding:8rem 0 4rem; }
+    .about-hero-grid h1 { font-size:clamp(2.5rem,4vw,3.8rem);margin-bottom:1.25rem; }
+    .about-hero-grid h1 span { color:var(--accent); }
+    .visual-block { background:var(--card);border:1px solid var(--border);border-radius:24px;padding:3rem;text-align:center;font-size:6rem;position:relative;overflow:hidden; }
+    .visual-block::before { content:'';position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(79,110,247,0.12) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%); }
+    .stats-row { display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-bottom:4rem; }
+    .stat-card { background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;text-align:center; }
+    .stat-big { font-family:var(--heading);font-size:2.2rem;font-weight:800;color:var(--accent);margin-bottom:4px; }
+    .stat-desc { font-size:13px;color:var(--muted2); }
+    .team-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem; }
+    .team-card { background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;text-align:center;transition:all 0.25s; }
+    .team-card:hover { border-color:rgba(79,110,247,0.4);transform:translateY(-4px); }
+    .team-avatar { width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:800;font-family:var(--heading);margin:0 auto 1rem; }
+    .team-name { font-family:var(--heading);font-size:0.95rem;font-weight:700;margin-bottom:3px; }
+    .team-role { font-size:12px;color:var(--muted); }
+    .timeline { position:relative;padding-left:2rem; }
+    .timeline::before { content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--accent),var(--accent2)); }
+    .tl-item { position:relative;margin-bottom:2rem; }
+    .tl-dot { position:absolute;left:-1.75rem;top:4px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--bg2); }
+    .tl-year { font-size:11px;font-weight:700;color:var(--accent);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px; }
+    .tl-title { font-family:var(--heading);font-size:1rem;font-weight:700;margin-bottom:4px; }
+    .tl-desc { font-size:13.5px;color:var(--muted2);line-height:1.65; }
+
+    @media(max-width:900px){.about-hero-grid{grid-template-columns:1fr;padding:7rem 0 3rem}.stats-row{grid-template-columns:1fr 1fr}.team-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:600px){.stats-row{grid-template-columns:1fr 1fr}.team-grid{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+<div id="navbar"></div>
+
+<!-- HERO -->
+<section style="background:var(--bg)">
+  <div class="container">
+    <div class="about-hero-grid">
+      <div>
+        <span class="section-label">Notre histoire</span>
+        <h1>Leader du PC portable<br><span>premium au Maroc</span></h1>
+        <p style="color:var(--muted2);font-size:1.05rem;line-height:1.78;margin-bottom:2rem">Depuis 2018, TechLap accompagne particuliers et entreprises dans leur digitalisation. Notre mission : rendre la technologie premium accessible à tous les Marocains.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a href="catalogue.html" class="btn-primary" style="padding:13px 26px">Voir nos produits →</a>
+          <a href="contact.html" class="btn-ghost" style="padding:13px 26px">Nous contacter</a>
+        </div>
+      </div>
+      <div class="visual-block">💻</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-big">2018</div><div class="stat-desc">Année de fondation</div></div>
+      <div class="stat-card"><div class="stat-big">15K+</div><div class="stat-desc">Clients satisfaits</div></div>
+      <div class="stat-card"><div class="stat-big">200+</div><div class="stat-desc">Modèles en stock</div></div>
+      <div class="stat-card"><div class="stat-big">4.9★</div><div class="stat-desc">Note moyenne clients</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem">
+      <div>
+        <span class="section-label">Notre mission</span>
+        <h2 class="section-title" style="text-align:left;font-size:1.8rem">Démocratiser la tech premium au Maroc</h2>
+        <p style="color:var(--muted2);line-height:1.8;margin-bottom:1rem">TechLap est né d'un constat simple : au Maroc, accéder à des ordinateurs portables premium de qualité, au juste prix et avec un service de confiance, était difficile.</p>
+        <p style="color:var(--muted2);line-height:1.8;margin-bottom:1rem">En 7 ans, nous avons bâti un réseau de distribution direct avec les plus grandes marques mondiales, éliminant les intermédiaires pour vous offrir les meilleurs prix.</p>
+        <p style="color:var(--muted2);line-height:1.8">Aujourd'hui, TechLap est la référence incontournable pour l'achat de PC portables au Maroc — online et en showroom à Casablanca.</p>
+      </div>
+      <div>
+        <span class="section-label">Notre histoire</span>
+        <h2 class="section-title" style="text-align:left;font-size:1.8rem">7 ans d'innovation</h2>
+        <div class="timeline">
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2018</div><div class="tl-title">Fondation de TechLap</div><div class="tl-desc">Ouverture du premier showroom à Casablanca avec 20 références.</div></div>
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2020</div><div class="tl-title">Lancement e-commerce</div><div class="tl-desc">Ouverture du site web avec livraison nationale. +500% de croissance.</div></div>
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2022</div><div class="tl-title">Partenariats officiels</div><div class="tl-desc">Distributeur agréé Apple, Dell, Lenovo et ASUS au Maroc.</div></div>
+          <div class="tl-item"><div class="tl-dot" style="background:var(--accent3)"></div><div class="tl-year">2025</div><div class="tl-title">Leader national</div><div class="tl-desc">15 000+ clients, 200+ références, livraison 24h dans tout le Maroc.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">L'équipe</span>
+      <h2 class="section-title">Des experts passionnés</h2>
+      <p class="section-sub">Une équipe de professionnels tech dédiés à vous offrir la meilleure expérience d'achat.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar" style="background:rgba(79,110,247,0.12);color:var(--accent)">KB</div>
+        <div class="team-name">Karim Bensouda</div>
+        <div class="team-role">CEO & Fondateur</div>
+        <p style="font-size:12px;color:var(--muted);margin-top:8px;line-height:1.6">Ingénieur en informatique, 15 ans d'expérience dans le secteur tech.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:rgba(6,214,160,0.1);color:#06d6a0">SL</div>
+        <div class="team-name">Sara Lahlou</div>
+        <div class="team-role">Directrice Commerciale</div>
+        <p style="font-size:12px;color:var(--muted);margin-top:8px;line-height:1.6">MBA HEM, spécialiste des partenariats et de la relation client.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:rgba(245,158,11,0.1);color:#f59e0b">AZ</div>
+        <div class="team-name">Ahmed Zaki</div>
+        <div class="team-role">Expert Technique Senior</div>
+        <p style="font-size:12px;color:var(--muted);margin-top:8px;line-height:1.6">Certifié Apple, Dell et Lenovo. 10 ans de support technique.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:rgba(124,58,237,0.1);color:#a78bfa">NE</div>
+        <div class="team-name">Nora El Fassi</div>
+        <div class="team-role">Responsable Logistique</div>
+        <p style="font-size:12px;color:var(--muted);margin-top:8px;line-height:1.6">Garant des délais de livraison et de la qualité du service après-vente.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Nos valeurs</span>
+      <h2 class="section-title">Ce qui nous guide</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem">
+      <div class="card" style="text-align:center;padding:2rem">
+        <div style="font-size:2.5rem;margin-bottom:1rem">🎯</div>
+        <h3 style="font-family:var(--heading);margin-bottom:8px">Excellence</h3>
+        <p style="font-size:13.5px;color:var(--muted2);line-height:1.7">Nous ne sélectionnons que les meilleures machines sur le marché, testées et certifiées par nos experts.</p>
+      </div>
+      <div class="card" style="text-align:center;padding:2rem">
+        <div style="font-size:2.5rem;margin-bottom:1rem">🤝</div>
+        <h3 style="font-family:var(--heading);margin-bottom:8px">Confiance</h3>
+        <p style="font-size:13.5px;color:var(--muted2);line-height:1.7">Prix transparents, produits authentiques, garanties réelles. Notre réputation repose sur l'honnêteté.</p>
+      </div>
+      <div class="card" style="text-align:center;padding:2rem">
+        <div style="font-size:2.5rem;margin-bottom:1rem">🚀</div>
+        <h3 style="font-family:var(--heading);margin-bottom:8px">Innovation</h3>
+        <p style="font-size:13.5px;color:var(--muted2);line-height:1.7">Toujours à l'avant-garde : nous référençons les dernières technologies dès leur disponibilité.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer"></div>
+<script src="js/app.js"></script>
+<script src="js/layout.js"></script>
+</body>
+</html>
